@@ -9,4 +9,11 @@ export const TYPES = {
   ProductService: Symbol.for('ProductService'),
   InventoryRepository: Symbol.for('InventoryRepository'),
   InventoryService: Symbol.for('InventoryService'),
+  AddressRepository: Symbol.for('AddressRepository'),
+  AddressService: Symbol.for('AddressService'),
+  CartRepository: Symbol.for('CartRepository'),
+  CartService: Symbol.for('CartService'),
+  OrderRepository: Symbol.for('OrderRepository'),
+  OrderService: Symbol.for('OrderService'),
+  CheckoutService: Symbol.for('CheckoutService'),
 };
