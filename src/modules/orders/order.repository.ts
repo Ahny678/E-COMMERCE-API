@@ -27,6 +27,20 @@ export class OrderRepository {
     return this.withItems(rows);
   }
 
+  async listAll(): Promise<Order[]> {
+    return this.withItems(await this.db('orders').orderBy('id', 'desc'));
+  }
+
+  async findById(id: number): Promise<Order | undefined> {
+    return (await this.withItems(await this.db('orders').where({ id })))[0];
+  }
+
+  // Only moves the order if it is still in the expected state.
+  async transition(id: number, from: OrderStatus, to: OrderStatus, db: Knex = this.db) {
+    const [row] = await db('orders').where({ id, status: from }).update({ status: to }).returning('*');
+    return row as { id: number; customer_id: number; status: OrderStatus } | undefined;
+  }
+
   async find(customerId: number, id: number): Promise<Order | undefined> {
     const rows = await this.db('orders').where({ customer_id: customerId, id });
     return (await this.withItems(rows))[0];

@@ -32,4 +32,13 @@ export class InventoryRepository {
       .increment('reserved', qty);
     return updated > 0;
   }
+
+  // Payment succeeded: stock leaves the shelf and the reservation is released.
+  async deduct(productId: number, qty: number, db: Knex = this.db): Promise<boolean> {
+    const updated = await db('inventory')
+      .where({ product_id: productId })
+      .where('reserved', '>=', qty)
+      .decrement({ quantity: qty, reserved: qty });
+    return updated > 0;
+  }
 }
