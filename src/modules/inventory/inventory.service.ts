@@ -27,4 +27,10 @@ export class InventoryService {
       throw conflict(`Product ${productId} is out of stock`);
     }
   }
+
+  async deduct(productId: number, qty: number, trx?: Knex) {
+    if (!(await this.inventory.deduct(productId, qty, trx))) {
+      throw conflict(`Product ${productId} has no reserved stock to deduct`);
+    }
+  }
 }

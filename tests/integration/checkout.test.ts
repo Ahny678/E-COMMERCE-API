@@ -4,7 +4,7 @@ import { createDb } from '../../src/database/db';
 
 const app = createApp();
 const db = createDb();
-const stamp = Date.now();
+const stamp = `${Date.now()}${Math.floor(Math.random() * 1e6)}`;
 
 afterAll(() => db.destroy());
 
@@ -89,7 +89,7 @@ describe('cart, addresses, checkout, orders', () => {
     expect((await request(app).get('/cart').set(alice)).body.items).toHaveLength(1);
   });
 
-  it('rejects another customer's address', async () => {
+  it('rejects an address owned by another customer', async () => {
     expect((await request(app).post('/checkout').set(bob).send({ addressId })).status).toBe(404);
   });
 });
