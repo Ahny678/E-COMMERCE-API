@@ -15,6 +15,9 @@ import './modules/addresses/address.controller';
 import './modules/cart/cart.controller';
 import './modules/orders/order.controller';
 import './modules/checkout/checkout.controller';
+import './modules/payments/payment.controller';
+import './modules/notifications/notification.controller';
+import './modules/admin/admin.controller';
 
 export function createApp(container: Container = createContainer()): Application {
   const server = new InversifyExpressServer(container);

@@ -17,6 +17,16 @@ import { CartService } from './modules/cart/cart.service';
 import { OrderRepository } from './modules/orders/order.repository';
 import { OrderService } from './modules/orders/order.service';
 import { CheckoutService } from './modules/checkout/checkout.service';
+import { EventBus } from './common/events';
+import { PaymentRepository } from './modules/payments/payment.repository';
+import { PaymentService } from './modules/payments/payment.service';
+import { NotificationRepository } from './modules/notifications/notification.repository';
+import { Dispatcher } from './modules/notifications/dispatcher';
+import { NotificationService } from './modules/notifications/notification.service';
+import { AdminReads } from './modules/admin/admin.reads';
+import { AdminService } from './modules/admin/admin.service';
+import { MockPaystack } from './modules/payments/providers/mock-paystack';
+import { MockFlutterwave } from './modules/payments/providers/mock-flutterwave';
 
 export function createContainer(): Container {
   const container = new Container({ defaultScope: 'Singleton' });
@@ -38,6 +48,18 @@ export function createContainer(): Container {
   container.bind(TYPES.OrderRepository).to(OrderRepository);
   container.bind(TYPES.OrderService).to(OrderService);
   container.bind(TYPES.CheckoutService).to(CheckoutService);
+  container.bind(TYPES.EventBus).to(EventBus);
+  container.bind(TYPES.PaymentRepository).to(PaymentRepository);
+  container.bind(TYPES.PaymentService).to(PaymentService);
+  container.bind(TYPES.NotificationRepository).to(NotificationRepository);
+  container.bind(TYPES.Dispatcher).to(Dispatcher);
+  container.bind(TYPES.NotificationService).to(NotificationService);
+  container.bind(TYPES.AdminReads).to(AdminReads);
+  container.bind(TYPES.AdminService).to(AdminService);
+  container.bind(TYPES.PaymentProviders).toConstantValue([new MockPaystack(), new MockFlutterwave()]);
+
+  // Start listening for events (Observer) once the container is built.
+  container.get<NotificationService>(TYPES.NotificationService).listen();
 
   return container;
 }

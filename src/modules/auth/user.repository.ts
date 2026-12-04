@@ -16,6 +16,10 @@ export interface User {
 export class UserRepository {
   constructor(@inject(TYPES.Db) private db: Knex) {}
 
+  findById(id: number): Promise<User | undefined> {
+    return this.db<User>('users').where({ id }).first();
+  }
+
   findByEmail(email: string): Promise<User | undefined> {
     return this.db<User>('users').where({ email }).first();
   }

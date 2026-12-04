@@ -16,4 +16,13 @@ export const TYPES = {
   OrderRepository: Symbol.for('OrderRepository'),
   OrderService: Symbol.for('OrderService'),
   CheckoutService: Symbol.for('CheckoutService'),
+  EventBus: Symbol.for('EventBus'),
+  PaymentRepository: Symbol.for('PaymentRepository'),
+  PaymentProviders: Symbol.for('PaymentProviders'),
+  PaymentService: Symbol.for('PaymentService'),
+  NotificationRepository: Symbol.for('NotificationRepository'),
+  Dispatcher: Symbol.for('Dispatcher'),
+  NotificationService: Symbol.for('NotificationService'),
+  AdminReads: Symbol.for('AdminReads'),
+  AdminService: Symbol.for('AdminService'),
 };
