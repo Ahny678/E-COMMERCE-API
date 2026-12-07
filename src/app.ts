@@ -3,7 +3,9 @@ import express, { Application } from 'express';
 import { Container } from 'inversify';
 import { InversifyExpressServer } from 'inversify-express-utils';
 import { createContainer } from './container';
+import swaggerUi from 'swagger-ui-express';
 import { errorHandler } from './common/middleware';
+import { openapi } from './docs/openapi';
 
 // Controllers register themselves via decorators when imported.
 import './modules/health/health.controller';
@@ -24,6 +26,8 @@ export function createApp(container: Container = createContainer()): Application
 
   server.setConfig((app) => {
     app.use(express.json());
+    app.get('/openapi.json', (_req, res) => res.json(openapi));
+    app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi));
   });
   server.setErrorConfig((app) => {
     app.use(errorHandler);
