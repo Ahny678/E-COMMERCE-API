@@ -8,6 +8,7 @@ import { CategoryRepository } from './modules/categories/category.repository';
 import { CategoryService } from './modules/categories/category.service';
 import { ProductRepository } from './modules/products/product.repository';
 import { ProductService } from './modules/products/product.service';
+import { CachedProductService } from './modules/products/cached-product.service';
 import { InventoryRepository } from './modules/inventory/inventory.repository';
 import { InventoryService } from './modules/inventory/inventory.service';
 import { AddressRepository } from './modules/addresses/address.repository';
@@ -23,7 +24,6 @@ import { PaymentService } from './modules/payments/payment.service';
 import { NotificationRepository } from './modules/notifications/notification.repository';
 import { Dispatcher } from './modules/notifications/dispatcher';
 import { NotificationService } from './modules/notifications/notification.service';
-import { AdminReads } from './modules/admin/admin.reads';
 import { AdminService } from './modules/admin/admin.service';
 import { MockPaystack } from './modules/payments/providers/mock-paystack';
 import { MockFlutterwave } from './modules/payments/providers/mock-flutterwave';
@@ -38,7 +38,8 @@ export function createContainer(): Container {
   container.bind(TYPES.CategoryRepository).to(CategoryRepository);
   container.bind(TYPES.CategoryService).to(CategoryService);
   container.bind(TYPES.ProductRepository).to(ProductRepository);
-  container.bind(TYPES.ProductService).to(ProductService);
+  container.bind(TYPES.RealProductService).to(ProductService);
+  container.bind(TYPES.ProductService).to(CachedProductService); // callers get the proxy
   container.bind(TYPES.InventoryRepository).to(InventoryRepository);
   container.bind(TYPES.InventoryService).to(InventoryService);
   container.bind(TYPES.AddressRepository).to(AddressRepository);
@@ -54,7 +55,6 @@ export function createContainer(): Container {
   container.bind(TYPES.NotificationRepository).to(NotificationRepository);
   container.bind(TYPES.Dispatcher).to(Dispatcher);
   container.bind(TYPES.NotificationService).to(NotificationService);
-  container.bind(TYPES.AdminReads).to(AdminReads);
   container.bind(TYPES.AdminService).to(AdminService);
   container.bind(TYPES.PaymentProviders).toConstantValue([new MockPaystack(), new MockFlutterwave()]);
 

@@ -1,14 +1,14 @@
 import { inject, injectable } from 'inversify';
 import { Knex } from 'knex';
 import { TYPES } from '../../types';
-import { ProductService } from '../products/product.service';
+import { ProductApi } from '../products/product.service';
 import { CartRepository } from './cart.repository';
 
 @injectable()
 export class CartService {
   constructor(
     @inject(TYPES.CartRepository) private carts: CartRepository,
-    @inject(TYPES.ProductService) private products: ProductService,
+    @inject(TYPES.ProductService) private products: ProductApi,
   ) {}
 
   async get(customerId: number) {

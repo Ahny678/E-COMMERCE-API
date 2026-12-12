@@ -6,7 +6,8 @@ export const TYPES = {
   CategoryRepository: Symbol.for('CategoryRepository'),
   CategoryService: Symbol.for('CategoryService'),
   ProductRepository: Symbol.for('ProductRepository'),
-  ProductService: Symbol.for('ProductService'),
+  ProductService: Symbol.for('ProductService'), // the caching proxy
+  RealProductService: Symbol.for('RealProductService'),
   InventoryRepository: Symbol.for('InventoryRepository'),
   InventoryService: Symbol.for('InventoryService'),
   AddressRepository: Symbol.for('AddressRepository'),
@@ -23,6 +24,5 @@ export const TYPES = {
   NotificationRepository: Symbol.for('NotificationRepository'),
   Dispatcher: Symbol.for('Dispatcher'),
   NotificationService: Symbol.for('NotificationService'),
-  AdminReads: Symbol.for('AdminReads'),
   AdminService: Symbol.for('AdminService'),
 };
