@@ -12,7 +12,7 @@ import {
 import { TYPES } from '../../types';
 import { adminOnly, validate } from '../../common/middleware';
 import { toId } from '../../common/errors';
-import { ProductService } from './product.service';
+import { ProductApi } from './product.service';
 
 const createSchema = Joi.object({
   name: Joi.string().trim().min(1).required(),
@@ -31,7 +31,7 @@ const updateSchema = Joi.object({
 
 @controller('/products')
 export class ProductController {
-  constructor(@inject(TYPES.ProductService) private products: ProductService) {}
+  constructor(@inject(TYPES.ProductService) private products: ProductApi) {}
 
   @httpGet('/')
   list(@queryParam('q') q?: string, @queryParam('category_id') categoryId?: string) {

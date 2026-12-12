@@ -4,6 +4,9 @@ import { badRequest, notFound } from '../../common/errors';
 import { CategoryRepository } from '../categories/category.repository';
 import { Product, ProductFilters, ProductRepository } from './product.repository';
 
+// What callers depend on. The caching proxy implements the same shape.
+export type ProductApi = Pick<ProductService, 'list' | 'get' | 'create' | 'update'>;
+
 type ProductInput = Omit<Product, 'id' | 'active'>;
 
 @injectable()
